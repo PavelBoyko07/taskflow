@@ -61,12 +61,16 @@ final class TaskController
         $uid = (int) current_user()['id'];
 
         $counts = Task::counts($uid);
-        $tasks = Task::allForUser($uid);
+        $tasks = array_slice(Task::allForUser($uid), 0, 5);
+        $taskIds = array_column($tasks, 'id');
 
         render('dashboard/index', [
             'page_title' => 'Обзор',
             'counts' => $counts,
-            'tasks' => array_slice($tasks, 0, 5)
+            'tasks' => $tasks,
+            'attachments' => Task::attachmentsForTasks($taskIds, $uid),
+            'upcoming' => Task::upcomingForUser($uid),
+            'overdue' => Task::overdueForUser($uid)
         ]);
     }
 
@@ -83,12 +87,12 @@ final class TaskController
             'q' => trim($_GET['q'] ?? '')
         ];
 
+        $uid = (int) current_user()['id'];
+        $tasks = Task::allForUser($uid, $filters);
         render('tasks/index', [
             'page_title' => 'Мои задачи',
-            'tasks' => Task::allForUser(
-                (int) current_user()['id'],
-                $filters
-            ),
+            'tasks' => $tasks,
+            'attachments' => Task::attachmentsForTasks(array_column($tasks, 'id'), $uid),
             'filters' => $filters
         ]);
     }
@@ -197,6 +201,18 @@ final class TaskController
             'start' => $start,
             'end' => $end,
             'tasksByDay' => $tasksByDay
+        ]);
+    }
+
+    /** Центр напоминаний о сроках выполнения. */
+    public static function notifications(): void
+    {
+        require_login();
+        $uid = (int) current_user()['id'];
+        render('notifications/index', [
+            'page_title' => 'Напоминания',
+            'upcoming' => Task::upcomingForUser($uid),
+            'overdue' => Task::overdueForUser($uid)
         ]);
     }
 

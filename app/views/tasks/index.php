@@ -154,6 +154,17 @@
                         )) ?>
                     </small>
 
+                    <?php if (!empty($attachments[$task['id']])): ?>
+                        <div class="task-attachments">
+                            <?php foreach ($attachments[$task['id']] as $file): ?>
+                                <a href="<?= e(url('tasks/download?id=' . (int)$file['id'])) ?>">
+                                    ↳ <?= e($file['original_name']) ?>
+                                    <small>(<?= e(number_format(((int)$file['file_size']) / 1024, 0, ',', ' ')) ?> КБ)</small>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+
                 </div>
 
 

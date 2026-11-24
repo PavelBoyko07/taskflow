@@ -161,8 +161,6 @@
 
             <div class="custom-date-wrapper">
 
-                <span class="date-icon">📅</span>
-
                 <input
                     type="text"
                     id="deadline"

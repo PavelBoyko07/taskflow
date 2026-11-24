@@ -89,6 +89,11 @@
                     Календарь
                 </a>
 
+                <a href="<?= e(url('notifications')) ?>" class="<?= ($page_title ?? '') === 'Напоминания' ? 'active' : '' ?>">
+                    <span>◷</span>
+                    Напоминания
+                </a>
+
                 <a
                     class="<?= ($page_title ?? '') === 'Мои задачи' ? 'active' : '' ?>"
                     href="<?= e(url('tasks')) ?>"
@@ -117,6 +122,10 @@
                 <a href="<?= e(url('feedback')) ?>">
                     <span>✉</span>
                     Обратная связь
+                </a>
+
+                <a class="profile-open-link" href="<?= e(url('profile')) ?>">
+                    <span>⚙</span> Мой профиль
                 </a>
 
                 <!-- Профиль пользователя -->

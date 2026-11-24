@@ -69,6 +69,39 @@
 
 </div>
 
+<div class="reminder-grid">
+    <section class="reminder-card">
+        <div class="section-heading">
+            <div><h2>Скоро срок</h2><p class="muted">Задачи на ближайшие 24 часа</p></div>
+            <span class="count-badge"><?= count($upcoming ?? []) ?></span>
+        </div>
+        <?php if (empty($upcoming)): ?>
+            <p class="muted">Нет задач с близким сроком.</p>
+        <?php else: ?>
+            <?php foreach (array_slice($upcoming, 0, 4) as $item): ?>
+                <a class="reminder-item" href="<?= e(url('tasks/edit?id=' . (int)$item['id'])) ?>">
+                    <strong><?= e($item['title']) ?></strong><span><?= e(format_date($item['deadline'])) ?></span>
+                </a>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </section>
+    <section class="reminder-card">
+        <div class="section-heading">
+            <div><h2>Просроченные</h2><p class="muted">Требуют вашего внимания</p></div>
+            <span class="count-badge"><?= count($overdue ?? []) ?></span>
+        </div>
+        <?php if (empty($overdue)): ?>
+            <p class="muted">Просроченных задач нет. Отлично!</p>
+        <?php else: ?>
+            <?php foreach (array_slice($overdue, 0, 4) as $item): ?>
+                <a class="reminder-item overdue" href="<?= e(url('tasks/edit?id=' . (int)$item['id'])) ?>">
+                    <strong><?= e($item['title']) ?></strong><span><?= e(format_date($item['deadline'])) ?></span>
+                </a>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </section>
+</div>
+
 <div class="section-heading">
     <div>
         <h2>Последние задачи</h2>
@@ -123,6 +156,13 @@
                     <small>
                         <?= e(mb_strimwidth($task['description'], 0, 95, '…')) ?>
                     </small>
+                    <?php if (!empty($attachments[$task['id']])): ?>
+                        <div class="task-attachments">
+                            <?php foreach ($attachments[$task['id']] as $file): ?>
+                                <a href="<?= e(url('tasks/download?id=' . (int)$file['id'])) ?>">📎 <?= e($file['original_name']) ?></a>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
 
                 </div>
 

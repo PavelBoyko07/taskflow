@@ -85,4 +85,51 @@ public static function forCalendar(
     return $stmt->fetchAll();
 }
 
+    /** Файлы, прикреплённые к задачам конкретного пользователя. */
+    public static function attachmentsForTasks(array $taskIds, int $userId): array
+    {
+        $taskIds = array_values(array_unique(array_filter(array_map('intval', $taskIds))));
+        if (!$taskIds) return [];
+
+        $placeholders = implode(',', array_fill(0, count($taskIds), '?'));
+        $stmt = Database::connection()->prepare(
+            "SELECT a.id, a.task_id, a.original_name, a.file_size, a.uploaded_at
+             FROM attachments a
+             INNER JOIN tasks t ON t.id = a.task_id
+             WHERE t.user_id = ? AND a.task_id IN ($placeholders)
+             ORDER BY a.uploaded_at DESC"
+        );
+        $stmt->execute(array_merge([$userId], $taskIds));
+        $result = [];
+        foreach ($stmt->fetchAll() as $file) $result[(int)$file['task_id']][] = $file;
+        return $result;
+    }
+
+    /** Задачи, срок которых наступит в ближайшие 24 часа. */
+    public static function upcomingForUser(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT id, title, priority, deadline FROM tasks
+             WHERE user_id = :uid AND status <> 'done'
+             AND deadline IS NOT NULL AND deadline >= NOW()
+             AND deadline <= DATE_ADD(NOW(), INTERVAL 24 HOUR)
+             ORDER BY deadline ASC"
+        );
+        $stmt->execute(['uid' => $userId]);
+        return $stmt->fetchAll();
+    }
+
+    /** Просроченные, но ещё не выполненные задачи. */
+    public static function overdueForUser(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT id, title, priority, deadline FROM tasks
+             WHERE user_id = :uid AND status <> 'done'
+             AND deadline IS NOT NULL AND deadline < NOW()
+             ORDER BY deadline ASC LIMIT 20"
+        );
+        $stmt->execute(['uid' => $userId]);
+        return $stmt->fetchAll();
+    }
+
 }
