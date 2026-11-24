@@ -1,0 +1,1 @@
+<div class="empty-state"><div class="empty-icon">?</div><h1>Страница не найдена</h1><p>Возможно, ссылка устарела или страница была удалена.</p><a class="btn btn-primary" href="<?= e(url(current_user()?'dashboard':'login')) ?>">На главную</a></div>

@@ -1,0 +1,1 @@
+<div class="empty-state"><div class="empty-icon">⌁</div><h1>Доступ запрещён</h1><p>У вашей учётной записи нет прав для просмотра этой страницы.</p><a class="btn btn-primary" href="<?= e(url('dashboard')) ?>">Вернуться на главную</a></div>
