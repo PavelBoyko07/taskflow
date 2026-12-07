@@ -1,4 +1,3 @@
-
 <?php
 $errors = is_array($errors ?? null) ? $errors : [];
 $profile = is_array($profile ?? null) ? $profile : [];
@@ -6,7 +5,6 @@ $profile = is_array($profile ?? null) ? $profile : [];
 
 <div class="page-heading">
     <div>
-        <span class="eyebrow">АККАУНТ</span>
         <h1>Мой профиль</h1>
         <p class="muted">
             Изменение личных данных и пароля.

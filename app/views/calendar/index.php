@@ -70,7 +70,6 @@ $weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
         </div>
     </div>
 
-    <!-- Сетка календаря -->
     <div class="calendar-grid">
 
         <?php foreach ($weekdays as $weekday): ?>
@@ -98,12 +97,10 @@ $weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
                 <?= $isOutside ? 'is-outside' : '' ?>
                 <?= $dateKey === $today ? 'is-today' : '' ?>">
 
-                <!-- Число месяца -->
                 <div class="calendar-day-number">
                     <?= e($day->format('j')) ?>
                 </div>
 
-                <!-- Задачи на этот день -->
                 <div class="calendar-day-tasks">
 
                     <?php foreach (array_slice($dayTasks, 0, 3) as $task): ?>
@@ -127,7 +124,6 @@ $weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
                     <?php endforeach; ?>
 
-                    <!-- Если задач больше трёх -->
                     <?php if (count($dayTasks) > 3): ?>
                         <span class="calendar-more">
                             Ещё <?= count($dayTasks) - 3 ?>
@@ -136,7 +132,6 @@ $weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
                 </div>
 
-                <!-- Добавление задачи -->
                 <a class="calendar-add"
                    href="<?= e(url('tasks/create')) ?>"
                    title="Создать задачу">
@@ -149,7 +144,6 @@ $weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
     </div>
 
-    <!-- Обозначения приоритетов -->
     <div class="calendar-legend">
 
         <span>

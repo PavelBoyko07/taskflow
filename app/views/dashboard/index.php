@@ -3,10 +3,6 @@
         <h1>
             Добро пожаловать, <?= e(current_user()['name']) ?>!
         </h1>
-
-        <p class="muted">
-            <?= e(setting('welcome_text', 'Вот что происходит с вашими задачами сегодня.')) ?>
-        </p>
     </div>
 
     <a class="btn btn-primary" href="<?= e(url('tasks/create')) ?>">
@@ -101,54 +97,34 @@
         <?php endif; ?>
     </section>
 </div>
-
 <div class="section-heading">
     <div>
         <h2>Последние задачи</h2>
-
-        <p class="muted">
-            Быстрый доступ к вашим делам
-        </p>
     </div>
-
     <a class="text-link" href="<?= e(url('tasks')) ?>">
         Все задачи →
     </a>
 </div>
 
-
 <?php if (!$tasks): ?>
-
     <div class="empty-state">
-
         <div class="empty-icon">✦</div>
-
         <h3>Пока здесь пусто</h3>
-
         <p>
             Создайте первую задачу — и начните планировать свой день.
         </p>
-
         <a class="btn btn-primary" href="<?= e(url('tasks/create')) ?>">
             Создать задачу
         </a>
-
     </div>
-
 <?php else: ?>
-
     <div class="task-list">
-
         <?php foreach ($tasks as $task): ?>
-
             <article class="task-row">
-
                 <div class="task-check <?= $task['status'] === 'done' ? 'checked' : '' ?>">
                     <?= $task['status'] === 'done' ? '✓' : '' ?>
                 </div>
-
                 <div class="task-main">
-
                     <strong>
                         <?= e($task['title']) ?>
                     </strong>
@@ -163,32 +139,23 @@
                             <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
-
                 </div>
-
                 <span class="pill priority-<?= e($task['priority']) ?>">
                     <?= e(priority_label($task['priority'])) ?>
                 </span>
-
                 <span class="pill status-<?= e($task['status']) ?>">
                     <?= e(status_label($task['status'])) ?>
                 </span>
-
                 <span class="task-date <?= task_is_overdue($task) ? 'overdue' : '' ?>">
                     <?= e(format_date($task['deadline'])) ?>
                 </span>
-
                 <a
                     class="icon-link"
                     href="<?= e(url('tasks/edit?id=' . $task['id'])) ?>"
                 >
                     ↗
                 </a>
-
             </article>
-
         <?php endforeach; ?>
-
     </div>
-
 <?php endif; ?>

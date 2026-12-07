@@ -1,10 +1,6 @@
 <div class="page-heading">
-
     <div>
-        <span class="eyebrow">МЫ НА СВЯЗИ</span>
-
         <h1>Обратная связь</h1>
-
         <p class="muted">
             Есть вопрос или предложение? Напишите нам.
         </p>

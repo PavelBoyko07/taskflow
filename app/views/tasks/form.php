@@ -1,20 +1,18 @@
-
 <?php
-    $isEdit = !empty($task['id']);
+$isEdit = !empty($task['id']);
 
-    $deadlineValue = !empty($task['deadline'])
-        ? date('Y-m-d\TH:i', strtotime($task['deadline']))
-        : '';
+$deadlineTimestamp = !empty($task['deadline'])
+    ? strtotime($task['deadline'])
+    : false;
+
+$deadlineValue = $deadlineTimestamp !== false
+    ? date('Y-m-d\TH:i', $deadlineTimestamp)
+    : '';
 ?>
 
-<!-- Заголовок страницы -->
 <div class="page-heading">
 
     <div>
-        <span class="eyebrow">
-            <?= $isEdit ? 'ИЗМЕНЕНИЕ ЗАПИСИ' : 'НОВАЯ ЗАПИСЬ' ?>
-        </span>
-
         <h1>
             <?= $isEdit ? 'Редактировать задачу' : 'Создать задачу' ?>
         </h1>
@@ -30,11 +28,8 @@
 
 </div>
 
-
-<!-- Карточка формы -->
 <div class="form-card">
 
-    <!-- Ошибки -->
     <?php foreach (($errors ?? []) as $err): ?>
 
         <div class="alert error">
@@ -42,7 +37,6 @@
         </div>
 
     <?php endforeach; ?>
-
 
     <form
         method="post"
@@ -63,8 +57,6 @@
 
         <?php endif; ?>
 
-
-        <!-- Название задачи -->
         <label>
             Название задачи
             <span class="required">*</span>
@@ -79,8 +71,6 @@
             >
         </label>
 
-
-        <!-- Описание -->
         <label>
             Описание
 
@@ -92,8 +82,6 @@
             ><?= e($task['description'] ?? '') ?></textarea>
         </label>
 
-
-        <!-- Приоритет и статус -->
         <div class="form-grid">
 
             <label>
@@ -114,7 +102,8 @@
 
                         <option
                             value="<?= e($k) ?>"
-                            <?= ($task['priority'] ?? 'medium') === $k ? 'selected' : '' ?>
+                            <?= ($task['priority'] ?? 'medium') === $k
+                                ? 'selected' : '' ?>
                         >
                             <?= e($v) ?>
                         </option>
@@ -123,7 +112,6 @@
 
                 </select>
             </label>
-
 
             <label>
                 Статус
@@ -142,7 +130,8 @@
 
                         <option
                             value="<?= e($k) ?>"
-                            <?= ($task['status'] ?? 'todo') === $k ? 'selected' : '' ?>
+                            <?= ($task['status'] ?? 'todo') === $k
+                                ? 'selected' : '' ?>
                         >
                             <?= e($v) ?>
                         </option>
@@ -154,8 +143,41 @@
 
         </div>
 
+        <label>
+            Категория
 
-        <!-- Срок выполнения -->
+            <select
+                name="category_id"
+                class="js-custom-select"
+                data-placeholder="Выберите категорию"
+            >
+
+                <option value="">Без категории</option>
+
+                <?php foreach (($categories ?? []) as $category): ?>
+
+                    <option
+                        value="<?= (int) $category['id'] ?>"
+                        <?= (int) ($task['category_id'] ?? 0)
+                            === (int) $category['id']
+                            ? 'selected' : '' ?>
+                    >
+                        <?= e($category['name']) ?>
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
+
+            <small class="form-hint">
+                Управлять категориями можно в
+                <a class="category-manage-link"
+                   href="<?= e(url('categories')) ?>">
+                    разделе «Категории»
+                </a>.
+            </small>
+        </label>
+
         <label>
             Срок выполнения
 
@@ -169,6 +191,8 @@
                     value="<?= e($deadlineValue) ?>"
                     placeholder="Выберите дату и время"
                     autocomplete="off"
+                    readonly
+                    inputmode="none"
                 >
 
             </div>
@@ -178,8 +202,6 @@
             </small>
         </label>
 
-
-        <!-- Прикрепление файла -->
         <label>
             Прикрепить файл
 
@@ -194,8 +216,6 @@
             >
         </label>
 
-
-        <!-- Кнопки -->
         <div class="form-actions">
 
             <a class="btn btn-ghost" href="<?= e(url('tasks')) ?>">
@@ -206,7 +226,9 @@
                 type="submit"
                 class="btn btn-primary"
             >
-                <?= $isEdit ? 'Сохранить изменения' : 'Создать задачу' ?>
+                <?= $isEdit
+                    ? 'Сохранить изменения'
+                    : 'Создать задачу' ?>
 
                 <span>→</span>
             </button>

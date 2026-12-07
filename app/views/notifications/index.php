@@ -1,6 +1,5 @@
 <div class="page-heading">
     <div>
-        <span class="eyebrow">КОНТРОЛЬ СРОКОВ</span>
         <h1>Напоминания</h1>
         <p class="muted">
             Здесь собраны просроченные задачи и задачи,
@@ -16,7 +15,6 @@ $overdue = is_array($overdue ?? null) ? $overdue : [];
 
 <div class="reminder-page-grid">
 
-    <!-- Скоро срок -->
     <section class="reminder-card">
         <div class="section-heading">
             <div>
@@ -61,7 +59,6 @@ $overdue = is_array($overdue ?? null) ? $overdue : [];
         <?php endif; ?>
     </section>
 
-    <!-- Просроченные задачи -->
     <section class="reminder-card">
         <div class="section-heading">
             <div>

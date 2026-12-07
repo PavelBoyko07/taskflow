@@ -1,7 +1,14 @@
+<?php
+$user = current_user();
+
+$publicPath = dirname(__DIR__, 2) . '/public';
+
+$cssVersion = filemtime($publicPath . '/assets/css/style.css');
+$jsVersion = filemtime($publicPath . '/assets/js/app.js');
+?>
 
 <!doctype html>
 <html lang="ru">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,58 +18,70 @@
         <?= e(setting('site_title', 'TaskFlow')) ?>
     </title>
 
-    <!-- Основные стили TaskFlow -->
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>">
+    <link rel="icon" type="image/svg+xml"
+          href="<?= e(url('assets/favicon.svg')) ?>?v=3">
 
-    <!-- Air Datepicker: стили календаря -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/air-datepicker@3.6.0/air-datepicker.css"
-    >
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('taskflow-theme') === 'dark'
+                    ? 'dark'
+                    : 'light';
+        } catch (e) {
+            document.documentElement.dataset.theme = 'light';
+        }
+    </script>
 
-    <!-- Tom Select: стили выпадающих списков -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css"
-    >
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/air-datepicker@3.6.0/air-datepicker.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css">
+
+    <link rel="stylesheet"
+          href="<?= e(url('assets/css/style.css')) ?>?v=<?= $cssVersion ?>">
+
+    <link rel="stylesheet"
+          href="<?= e(url('assets/css/categories.css')) ?>">
+
+    <?php if (($page_title ?? '') === 'Канбан-доска'): ?>
+        <link rel="stylesheet"
+              href="<?= e(url('assets/css/kanban.css')) ?>">
+    <?php endif; ?>
 
 </head>
 
 <body>
 
-<?php $user = current_user(); ?>
-
 <div class="app-shell">
-
-<div class="mobile-topbar">
-    <a href="<?= e(url('dashboard')) ?>" class="mobile-brand">
-        <span class="brand-mark">✦</span>
-        <span>TaskFlow</span>
-    </a>
-
-    <button
-        class="burger-button"
-        id="burgerButton"
-        type="button"
-        aria-label="Открыть меню"
-        aria-expanded="false"
-        aria-controls="sidebar"
-    >
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-</div>
-
-<div class="menu-overlay" id="menuOverlay"></div>
 
     <?php if ($user): ?>
 
-        <!-- Боковая панель -->
+        <div class="mobile-topbar">
+
+            <a href="<?= e(url('dashboard')) ?>"
+               class="mobile-brand">
+                TaskFlow
+            </a>
+
+            <button class="burger-button"
+                    id="burgerButton"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+        <div class="menu-overlay" id="menuOverlay"></div>
+
         <aside class="sidebar" id="sidebar">
 
             <a class="brand" href="<?= e(url('dashboard')) ?>">
-                <span class="brand-mark">T</span>
                 <span>taskflow</span>
             </a>
 
@@ -70,65 +89,80 @@
                 РАБОЧЕЕ ПРОСТРАНСТВО
             </div>
 
-            <!-- Навигация -->
             <nav class="side-nav">
 
-                <a
-                    class="<?= ($page_title ?? '') === 'Обзор' ? 'active' : '' ?>"
-                    href="<?= e(url('dashboard')) ?>"
-                >
-                    <span>▦</span>
+                <a class="<?= ($page_title ?? '') === 'Обзор' ? 'active' : '' ?>"
+                   href="<?= e(url('dashboard')) ?>">
                     Обзор
                 </a>
 
-                <a
-                    class="<?= ($page_title ?? '') === 'Календарь' ? 'active' : '' ?>"
-                    href="<?= e(url('calendar')) ?>"
-                >
-                    <span>▦</span>
+                <a class="<?= ($page_title ?? '') === 'Календарь' ? 'active' : '' ?>"
+                   href="<?= e(url('calendar')) ?>">
                     Календарь
                 </a>
 
-                <a href="<?= e(url('notifications')) ?>" class="<?= ($page_title ?? '') === 'Напоминания' ? 'active' : '' ?>">
-                    <span>◷</span>
+                <a class="<?= ($page_title ?? '') === 'Напоминания' ? 'active' : '' ?>"
+                   href="<?= e(url('notifications')) ?>">
                     Напоминания
                 </a>
 
-                <a
-                    class="<?= ($page_title ?? '') === 'Мои задачи' ? 'active' : '' ?>"
-                    href="<?= e(url('tasks')) ?>"
-                >
-                    <span>☷</span>
+                <a class="<?= ($page_title ?? '') === 'Мои задачи' ? 'active' : '' ?>"
+                   href="<?= e(url('tasks')) ?>">
                     Мои задачи
                 </a>
 
-                <a href="<?= e(url('tasks/create')) ?>">
-                    <span>＋</span>
+                <a class="<?= ($page_title ?? '') === 'Канбан-доска' ? 'active' : '' ?>"
+                   href="<?= e(url('kanban')) ?>">
+                    Канбан-доска
+                </a>
+
+                <a class="<?= ($page_title ?? '') === 'Категории' ? 'active' : '' ?>"
+                   href="<?= e(url('categories')) ?>">
+                    Категории
+                </a>
+
+                <a class="<?= ($page_title ?? '') === 'Новая задача' ? 'active' : '' ?>"
+                   href="<?= e(url('tasks/create')) ?>">
                     Новая задача
                 </a>
 
             </nav>
 
-            <!-- Нижняя часть панели -->
             <div class="side-bottom">
 
                 <?php if (is_admin()): ?>
+
                     <a href="<?= e(url('admin')) ?>">
-                        <span>⚙</span>
                         Администрирование
                     </a>
+
                 <?php endif; ?>
 
                 <a href="<?= e(url('feedback')) ?>">
-                    <span>✉</span>
                     Обратная связь
                 </a>
 
-                <a class="profile-open-link" href="<?= e(url('profile')) ?>">
-                    <span>⚙</span> Мой профиль
+                <a class="profile-open-link"
+                   href="<?= e(url('profile')) ?>">
+                    Мой профиль
                 </a>
 
-                <!-- Профиль пользователя -->
+                <button class="theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Переключить тему"
+                        aria-pressed="false">
+
+                    <span class="theme-icon" hidden></span>
+
+                    <span class="theme-text">
+                        Тёмная тема
+                    </span>
+
+                    <span class="theme-switch"></span>
+
+                </button>
+
                 <div class="profile-mini">
 
                     <div class="avatar">
@@ -136,22 +170,26 @@
                     </div>
 
                     <div>
-                        <strong><?= e($user['name']) ?></strong>
+
+                        <strong>
+                            <?= e($user['name']) ?>
+                        </strong>
 
                         <small>
                             <?= is_admin() ? 'Администратор' : 'Пользователь' ?>
                         </small>
+
                     </div>
 
                 </div>
 
-                <!-- Выход из аккаунта -->
-                <form method="post" action="<?= e(url('logout')) ?>">
+                <form method="post"
+                      action="<?= e(url('logout')) ?>">
 
                     <?= csrf_field() ?>
 
                     <button class="logout" type="submit">
-                        ↪ Выйти из аккаунта
+                        Выйти из аккаунта
                     </button>
 
                 </form>
@@ -162,21 +200,28 @@
 
     <?php endif; ?>
 
-
-    <!-- Основная область -->
     <main class="main-area <?= $user ? 'with-sidebar' : '' ?>">
 
         <?php if (!$user): ?>
 
-            <!-- Шапка для гостей -->
             <header class="public-header">
 
                 <a class="brand" href="<?= e(url('')) ?>">
-                    <span class="brand-mark">T</span>
                     <span>taskflow</span>
                 </a>
 
-                <a class="btn btn-ghost" href="<?= e(url('login')) ?>">
+                <button class="theme-toggle theme-toggle-public"
+        type="button"
+        data-theme-toggle
+        aria-label="Переключить тему"
+        aria-pressed="false">
+
+    <span class="theme-icon" aria-hidden="true"></span>
+
+</button>
+
+                <a class="btn btn-ghost"
+                   href="<?= e(url('login')) ?>">
                     Войти
                 </a>
 
@@ -184,11 +229,8 @@
 
         <?php endif; ?>
 
-
-        <!-- Контент страницы -->
         <div class="content-wrap">
 
-            <!-- Уведомления -->
             <?php foreach (take_flashes() as $f): ?>
 
                 <div class="alert <?= e($f['type']) ?>">
@@ -197,7 +239,6 @@
 
             <?php endforeach; ?>
 
-            <!-- Подключение представления -->
             <?php require $viewFile; ?>
 
         </div>
@@ -206,19 +247,19 @@
 
 </div>
 
-
-<!-- =====================================
-     JAVASCRIPT БИБЛИОТЕКИ
-===================================== -->
-
-<!-- Air Datepicker -->
 <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.6.0/air-datepicker.js"></script>
 
-<!-- Tom Select -->
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
-<!-- Основной JavaScript TaskFlow -->
-<script src="<?= e(url('assets/js/app.js')) ?>"></script>
+<script src="<?= e(url('assets/js/app.js')) ?>?v=<?= $jsVersion ?>"></script>
+
+<?php if (($page_title ?? '') === 'Канбан-доска'): ?>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+
+    <script src="<?= e(url('assets/js/kanban.js')) ?>"></script>
+
+<?php endif; ?>
 
 </body>
 </html>

@@ -1,36 +1,31 @@
-<section class="auth-layout">
+<section class="auth-layout auth-modern">
 
     <div class="auth-art">
-        <div class="art-orbit"></div>
-
         <div class="art-copy">
+
+            <img
+                class="auth-illustration"
+                src="<?= e(url('assets/img/planning.webp')) ?>"
+                alt="Планирование задач"
+            >
+
             <h1>
-                Порядок в задачах.<br>
-                <em>Свобода в голове.</em>
+                Планируй проще.<br>
+                <em>Успевай больше.</em>
             </h1>
 
-            <p>
-                Соберите важные дела в одном месте и двигайтесь
-                к целям шаг за шагом.
-            </p>
+            <p>Все важные задачи в одном месте.</p>
 
-            <div class="art-check">
-                ✓ Простое управление задачами
-            </div>
-
-            <div class="art-check">
-                ✓ Контроль сроков и приоритетов
-            </div>
         </div>
     </div>
 
     <div class="auth-panel">
         <div class="auth-card">
 
-            <h2>Войти в аккаунт</h2>
+            <h2>С возвращением!</h2>
 
             <p class="muted">
-                Введите данные, чтобы продолжить работу.
+                Войдите в свой аккаунт.
             </p>
 
             <?php if (!empty($error)): ?>
@@ -39,16 +34,14 @@
                 </div>
             <?php endif; ?>
 
-            <form
-                method="post"
-                action="<?= e(url('login')) ?>"
-                class="form-stack"
-            >
+            <form method="post"
+                  action="<?= e(url('login')) ?>"
+                  class="form-stack">
+
                 <?= csrf_field() ?>
 
                 <label>
                     Электронная почта
-
                     <input
                         type="email"
                         name="email"
@@ -60,7 +53,6 @@
 
                 <label>
                     Пароль
-
                     <input
                         type="password"
                         name="password"
@@ -70,9 +62,10 @@
                     >
                 </label>
 
-                <button class="btn btn-primary full">
-                    Войти в TaskFlow <span>→</span>
+                <button class="btn btn-primary full" type="submit">
+                    Войти
                 </button>
+
             </form>
 
             <p class="auth-switch">
